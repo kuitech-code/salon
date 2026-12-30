@@ -1,0 +1,223 @@
+.cyber-contact {
+  min-height: 100vh;
+  background-color: #050209;
+  padding: 100px 20px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.contact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Text elements */
+.contact-header {
+  margin-bottom: 50px;
+}
+
+.terminal-prefix {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffff;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.contact-title {
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin: 0;
+  text-shadow: 0 0 15px #bc13fe;
+}
+
+/* Core Dashboard Grid Setup */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+/* Communication Matrix Control Box */
+.comms-panel {
+  background: rgba(11, 6, 18, 0.9);
+  border: 2px solid rgba(188, 19, 254, 0.3);
+  padding: 35px;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 15px 15px 0 0;
+  border-color: #bc13fe transparent transparent transparent;
+}
+
+.panel-subtitle {
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0 0 25px 0;
+  letter-spacing: 1px;
+}
+
+/* Action Links Block UI buttons */
+.comms-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.comm-btn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-call {
+  background: rgba(188, 19, 254, 0.1);
+  border-color: #bc13fe;
+  color: #fff;
+}
+.btn-call:hover {
+  background: #bc13fe;
+  box-shadow: 0 0 20px #bc13fe;
+}
+
+.btn-wa {
+  background: rgba(37, 211, 102, 0.1);
+  border-color: #25d366;
+  color: #25d366;
+}
+.btn-wa:hover {
+  background: #25d366;
+  color: #050209;
+  box-shadow: 0 0 20px #25d366;
+}
+
+.btn-sms {
+  background: rgba(0, 255, 255, 0.1);
+  border-color: #00ffff;
+  color: #00ffff;
+}
+.btn-sms:hover {
+  background: #00ffff;
+  color: #050209;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* Operational Time Matrix Styles */
+.hours-matrix {
+  border-top: 1px dashed rgba(188, 19, 254, 0.3);
+  padding-top: 25px;
+}
+
+.hours-title {
+  font-family: 'Orbitron', sans-serif;
+  color: rgba(224, 170, 255, 0.6);
+  font-size: 0.85rem;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.matrix-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(224, 170, 255, 0.05);
+}
+
+.matrix-day {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+.matrix-status {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.status-open { color: #00ffff; }
+.status-restricted { color: #ff0055; text-shadow: 0 0 5px rgba(255, 0, 85, 0.3); }
+
+/* Right Map Screen Window Wrapper frame */
+.map-panel {
+  background: #0b0612;
+  border: 2px solid #bc13fe;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+}
+
+.map-window-header {
+  background: rgba(188, 19, 254, 0.15);
+  padding: 12px 20px;
+  border-bottom: 1px solid #bc13fe;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.map-title-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.map-icon-pulse {
+  color: #00ffff;
+  animation: map-pulse 1.5s infinite alternate;
+}
+
+.map-canvas-wrapper {
+  flex-grow: 1;
+  min-height: 350px;
+}
+
+/* Inverts map background style colors slightly for neon blending */
+.cyber-map-iframe {
+  filter: invert(90%) hue-rotate(240deg) brightness(95%) contrast(90%);
+}
+
+@keyframes map-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Responsive Adaptive Sizing Viewports */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .map-canvas-wrapper {
+    height: 300px;
+  }
+}

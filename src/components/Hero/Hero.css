@@ -1,0 +1,244 @@
+/* Hero Container Settings */
+.cyber-hero {
+  position: relative;
+  min-height: 100vh;
+  background-color: #050209; /* Deep space black-purple */
+  padding-top: 100px; /* Offset for fixed navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Background Cyber Grid Perspective Line Effect */
+.cyber-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(188, 19, 254, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(188, 19, 254, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Top UI Bar Elements */
+.hero-header-ui {
+  text-align: center;
+}
+
+.ui-tag {
+  font-family: 'Orbitron', sans-serif;
+  color: #00ffff; /* Cyan sub-accent for game contrast */
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+}
+
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 5px 0 0 0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #bc13fe;
+}
+
+/* Character Selection Split Layout */
+.hero-split-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+}
+
+/* Game Selection Card Base */
+.hero-card {
+  position: relative;
+  height: 450px;
+  background: rgba(11, 6, 18, 0.8);
+  border: 2px solid #bc13fe;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 20px rgba(188, 19, 254, 0.2);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+}
+
+/* Dynamic Hover Effects */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, rgba(188, 19, 254, 0.2) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.hero-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: #00ffff;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.4), inset 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.hero-card:hover::before {
+  opacity: 1;
+}
+
+/* Moving Laser Scanner Overlay */
+.card-scanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #bc13fe;
+  box-shadow: 0 0 10px #bc13fe, 0 0 20px #bc13fe;
+  opacity: 0;
+}
+
+.hero-card:hover .card-scanner {
+  animation: scan-line 2s linear infinite;
+  background: #00ffff;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+  opacity: 1;
+}
+
+/* Content Within Cards */
+.card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.card-id {
+  font-family: 'Orbitron', sans-serif;
+  color: #bc13fe;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: color 0.4s;
+}
+
+.hero-card:hover .card-id {
+  color: #00ffff;
+}
+
+.card-content h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  font-size: 2rem;
+  margin: 10px 0;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.card-content p {
+  color: #e0aaff;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+  max-width: 90%;
+}
+
+/* Cyber Button inside Cards */
+.card-action-btn {
+  background: transparent;
+  border: 1px solid #bc13fe;
+  padding: 12px 28px;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hero-card:hover .card-action-btn {
+  border-color: #00ffff;
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+/* Bottom UI Bar Status */
+.hero-footer-ui {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ui-bar {
+  height: 2px;
+  background: linear-gradient(90deg, #bc13fe, transparent);
+}
+
+.ui-status {
+  font-family: 'Orbitron', sans-serif;
+  color: rgba(224, 170, 255, 0.4);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* Keyframe Animations */
+@keyframes scan-line {
+  0% { top: 0%; }
+  50% { top: 100%; }
+  100% { top: 0%; }
+}
+
+/* Responsive Adaptive Viewports */
+@media (max-width: 900px) {
+  .hero-title {
+    font-size: 2.3rem;
+  }
+  
+  .hero-split-wrapper {
+    grid-template-columns: 1fr; /* Stack panels on small screens */
+    gap: 20px;
+  }
+
+  .hero-card {
+    height: 350px;
+    padding: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cyber-hero {
+    padding-top: 90px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .card-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .card-content p {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,134 @@
+/* Persistent Anchored Viewport Container */
+.cyber-float-wa {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  z-index: 9999; /* Places it on top of all section graphics */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Central Active Control Hub */
+.wa-icon-core {
+  width: 100%;
+  height: 100%;
+  background-color: #25d366; /* Pure WhatsApp green */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px #25d366, inset 0 0 10px rgba(255, 255, 255, 0.3);
+  position: relative;
+  z-index: 3;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wa-svg-icon {
+  color: #050209; /* Dark contrast center color */
+  transition: transform 0.3s ease;
+}
+
+/* Alert Notification Token */
+.wa-badge-pulse {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  background-color: #00ffff; /* Neon cyan active marker */
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  box-shadow: 0 0 8px #00ffff;
+}
+
+/* Automated Radar Scan Grid Ring Layers */
+.wa-radar-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  border: 2px solid #25d366;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ring-1 {
+  animation: wa-sonar-pulse 2.5s infinite linear;
+}
+
+.ring-2 {
+  animation: wa-sonar-pulse 2.5s infinite linear;
+  animation-delay: 1.25s;
+}
+
+/* Game Info Popup HUD Label */
+.wa-hover-tooltip {
+  position: absolute;
+  right: 75px;
+  background-color: #0b0612;
+  border: 1px solid #25d366;
+  color: #25d366;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(37, 211, 102, 0.2);
+}
+
+/* Hover and Targeting Trigger Effects */
+.cyber-float-wa:hover .wa-icon-core {
+  transform: scale(1.1) rotate(15deg);
+  background-color: #00ffff; /* Shifts color to match your cyber accent on hover */
+  border-color: #00ffff;
+  box-shadow: 0 0 25px #00ffff;
+}
+
+.cyber-float-wa:hover .wa-svg-icon {
+  color: #050209;
+}
+
+.cyber-float-wa:hover .wa-hover-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Sonar Wave Mechanics Animation Loops */
+@keyframes wa-sonar-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Small Device Screen Optimization Offset adjustments */
+@media (max-width: 600px) {
+  .cyber-float-wa {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+  
+  /* Suppresses text badge popups on mobile to preserve styling space */
+  .wa-hover-tooltip {
+    display: none;
+  }
+}

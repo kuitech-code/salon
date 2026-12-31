@@ -36,7 +36,7 @@ const Footer = () => {
         {/* Row 2: Secondary Content Area */}
         <div className="footer-middle-row">
           <div className="footer-brand-info">
-            <h4 className="footer-logo-text">ANNS PLACE</h4>
+            <h4 className="footer-logo-text">SALON</h4>
             <p className="footer-tagline">Premium Hair Matrix & Custom Nail Customization Terminal.</p>
           </div>
           
@@ -49,7 +49,7 @@ const Footer = () => {
         {/* Row 3: Rights Disclaimer Base Metadata Line */}
         <div className="footer-bottom-row">
           <p className="copyright-text">
-            © {new Date().getFullYear()} ANNS PLACE. ALL SYSTEM RIGHTS RESERVED.
+            © {new Date().getFullYear()} SALON. ALL SYSTEM RIGHTS RESERVED.
           </p>
           <p className="developer-tag">
             DESIGN_DESIGNATION // <span className="dev-name">CYBER_CORE_UI</span>

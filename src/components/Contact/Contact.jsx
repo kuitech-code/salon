@@ -65,7 +65,7 @@ const Contact = () => {
           <div className="map-panel">
             <div className="map-window-header">
               <MapPin size={14} className="map-icon-pulse" />
-              <span className="map-title-text">TARGET COORDINATES: ANNS PLACE HQ</span>
+              <span className="map-title-text">TARGET COORDINATES: HQ</span>
             </div>
             
             {/* Interactive Embedded Blueprint Map Canvas */}
